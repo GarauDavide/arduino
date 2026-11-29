@@ -1,3 +1,4 @@
+#define VEL_COM = 9600;
 #define PIVOT = 256;
 
 void stamp(int green, int red, int yellow) {
@@ -16,7 +17,7 @@ void changeStatus(int green, int red, int yellow) {
 }
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(VEL_COM);
   pinMode(13, OUTPUT);
   pinMode(12, OUTPUT);
   pinMode(8, OUTPUT);
@@ -32,6 +33,6 @@ void loop() {
     case 1: changeStatus(1, 0, 0); break;
     case 2: changeStatus(1, 1, 0); break;
     case 3: changeStatus(1, 1, 1); break;
-    default: Serial.println("Nessun valore compatibile ...");
+    default: Serial.println("Undefined value ...");
   }
 }
