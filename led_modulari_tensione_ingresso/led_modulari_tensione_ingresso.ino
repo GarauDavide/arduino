@@ -1,4 +1,4 @@
-int PIN = 256;
+#define PIVOT = 256;
 
 void stamp(int green, int red, int yellow) {
   Serial.print(green);
@@ -25,7 +25,7 @@ void setup() {
 void loop() {
   
   int val = analogRead(A0);
-  int index_modul = int(val / PIN);
+  int index_modul = int(val / PIVOT);
 
   switch(index_modul) {
     case 0: changeStatus(0, 0, 0); break;
